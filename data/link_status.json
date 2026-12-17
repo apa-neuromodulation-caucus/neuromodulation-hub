@@ -3,11 +3,12 @@
   "https://brainstimulation-academy.com/online-on-demand-program-overview/": "Broken link (HTTP 502)",
   "https://brainstimulation-academy.com/product/hands-on-skills-workshop/": "Broken link (HTTP 502)",
   "https://factms.org/neurotherapeutic/": "Broken link (HTTP 404)",
-  "https://ranzcp.org": "Broken link (HTTP 503)",
-  "https://www.elsevier.com/events/conferences/all/international-brain-stimulation-conference/awards": "Couldn’t check (ProxyError)",
-  "https://www.elsevier.com/events/conferences/all/international-brain-stimulation-conference/participate#1-poster-submission": "Couldn’t check (ProxyError)",
+  "https://medschool.umich.edu/departments/psychiatry/education/fellowships-advanced-training-programs/electroconvulsive-therapy-ect": "Couldn’t check (HTTP 403)",
+  "https://medschool.umich.edu/departments/psychiatry/psychiatry-programs/interventional-psychiatry": "Couldn’t check (HTTP 403)",
+  "https://neuromodulation.com": "Couldn’t check (SSLError)",
+  "https://ranzcp.org": "Couldn’t check (ConnectTimeout)",
   "https://www.isen-ect.org/online-ect-certificate-course": "Broken link (HTTP 404)",
-  "https://www.psych.uic.edu/education/general-psychiatry-residency/subspecialty-training/interventional-psychiatry": "Broken link (HTTP 503)",
+  "https://www.psych.uic.edu/education/general-psychiatry-residency/subspecialty-training/interventional-psychiatry": "Couldn’t check (SSLError)",
   "https://www.science.org/content/prize-award/science-pins-prize-for-neuromodulation": "Couldn’t check (HTTP 403)",
   "https://www.scientifyresearch.org/grant/neuromodulation-neurostimulation-device-mental-health-r21-worldwide/": "Broken link (HTTP 502)"
 }
