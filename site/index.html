@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{prefix}}{{name}}</title>
+  <meta name="description" content="{{tagline}}">
+  <link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {font-family: "Albert Sans"; src: url("{{base}}AlbertSans.ttf") format("truetype"); font-weight: 100 900; font-display: swap}
+    {{styles}}
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6q6 5 12 0v-6m4-2v7"/></symbol>
+    <symbol id="money" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.1M18 12h.1"/></symbol>
+    <symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M8 14 6 22l6-3 6 3-2-8"/></symbol>
+    <symbol id="building" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5H2Zm3 3v7m5-7v7m4-7v7m5-7v7M2 21h20"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="{{base}}index.html"><img alt="" width="34" height="34" src="{{base}}favicon.svg">Neuromodulation Hub</a>
+      <nav aria-label="Quick links">
+        <a class="source" href="{{sheet}}">View source sheet <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        {{suggest}}
+        <a class="btn" href="{{base}}calendar.ics" download title="Download conference dates and abstract deadlines"><svg aria-hidden="true"><use href="#calendar"/></svg>Calendar</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" {{hide_hero}}>
+      <canvas aria-hidden="true"></canvas>
+      <h1>{{name}}</h1>
+      <p class="tagline">{{tagline}}</p>
+      <p class="updated" {{hide_update}}><svg aria-hidden="true"><use href="#time"/></svg>{{updated}}</p>
+      <p class="notice">{{disclaimer}}</p>
+    </section>
+    {{body}}
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>{{disclaimer}} <span>{{updated}}</span></p>
+      <p>See also <a href="{{related}}">Psychiatry Opportunities</a> for conferences and awards for psychiatry residents.</p>
+      <div class="credits">Website built by Daniel Heringer <a href="{{sheet}}">Google Sheet</a><a href="{{repository}}">GitHub</a><a href="{{base}}sheet-check/index.html">Sheet check (for editors)</a></div>
+    </div>
+  </footer>
+</body>
+</html>

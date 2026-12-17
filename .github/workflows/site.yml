@@ -1,0 +1,56 @@
+name: Publish resource hub
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - name: Read and validate the live sheet
+        id: sheet
+        run: |
+          mkdir -p build
+          python scripts/fetch_sheet.py 2>build/error.log || { cat build/error.log; exit 1; }
+          PYTHONPATH=scripts python -c 'from parse import parse_all; parse_all()' 2>build/error.log || { cat build/error.log; exit 1; }
+          rm build/error.log
+      - name: Update sheet alert
+        if: always() && (steps.sheet.outcome == 'success' || steps.sheet.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/issues.py sheet
+      - name: Render validated data
+        run: PYTHONPATH=scripts python -c 'from build_site import build; build()'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

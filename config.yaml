@@ -1,0 +1,81 @@
+name: Neuromodulation Resource Hub
+tagline: Courses, training programs, grants, awards, organizations and conferences in neuromodulation and interventional psychiatry, curated by the APA Caucus of Neuromodulation.
+suggest_url: ''
+repository: https://github.com/apa-neuromodulation-caucus/neuromodulation-hub
+related: https://psychiatry-opportunities.github.io/psychiatry-opportunities/
+sheet_id: 1i6oxgSkDDlYpdMcXGHcoG9zzkzwBzuO-PlwXTENECpU
+intro: {sheet: Intro, gid: 0}
+tabs:
+  conferences:
+    sheet: Conferences
+    gid: 1381397907
+    columns:
+      name: Conference
+      meeting: Meeting date
+      location: Location
+      deadline: Abstract Submission deadline
+      url: Website
+      contact: Contact information
+      membership: Membership
+  courses:
+    sheet: Courses
+    gid: 1473658060
+    columns:
+      name: Program
+      sponsor: Sponsor
+      modality: Modality
+      format: Duration/Format
+      frequency: Frequency
+      cost: Cost
+      us: US based?
+      cme: CME?
+      notes: Notes
+      url: Link
+    filters: {modality: Modality, us: US-based, cme: CME}
+  training:
+    sheet: Training
+    gid: 1829039037
+    columns:
+      name: Program
+      type: Type
+      location: Location
+      director: PD/Medical Director
+      contact: Contact
+      modality: Modalities
+      url: Website link
+      duration: Duration
+    filters: {type: Type, modality: Modality, location: State/Location}
+  grants:
+    sheet: Grants and Scholarships
+    title: Grants & Scholarships
+    gid: 1290813979
+    columns:
+      name: Organization
+      category: Category
+      url: Website
+      grant: Grant
+      requirements: Requirements
+      comments: Comments
+    filters: {category: Category}
+  awards:
+    sheet: Awards
+    gid: 1069462753
+    columns:
+      name: Name
+      organization: Organization
+      themes: Themes
+      prize: Prize
+      url: Link
+      eligibility: Eligibility Requirements and Comments
+    filters: {themes: Themes}
+  organizations:
+    sheet: Organisations
+    title: Organizations
+    gid: 1317465305
+    columns:
+      name: Organisations
+      url: Website Link
+      fees: Membership fees
+      services: Major offered events/services
+      notes: Description and notes
+    groups: true
